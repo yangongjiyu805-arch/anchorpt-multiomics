@@ -14,6 +14,15 @@ State-level population transport for cross-modal correspondence.
 
 </div>
 
+<p align="center">
+  <a href="experiment/figures/figure2.pdf">
+    <img src="docs/assets/framework.png" alt="AnchorPT Framework Overview" width="96%" />
+  </a>
+</p>
+<p align="center">
+  <em>Overview of AnchorPT: disentangled latent factor modeling, dynamic state-anchor population transport, and manifold geometry preservation.</em>
+</p>
+
 ## Overview
 
 AnchorPT studies correspondence between biological populations in **unpaired single-cell multi-omics data**. It learns shared and modality-specific representations, summarizes populations through soft state assignments, and refines the shared representation using transport between state anchors.
