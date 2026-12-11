@@ -44,7 +44,26 @@ The code release includes preprocessing, two-stage training, and embedding evalu
 
 Matrix Market count files and AnnData (`.h5ad`) objects are alternative input formats for the same RNA–ATAC workflow. Both preprocessing routes produce a common training AnnData object.
 
-**First run:** follow the [RNA–ATAC quickstart](docs/quickstart.md), which runs the scripts in [experiment/rna_atac/](experiment/rna_atac/) from preprocessing through evaluation. Commands use Bash and run from the repository root. The pinned dependency file targets CUDA 12.1 PyTorch; see the [installation notes](docs/installation.md).
+### Quickstart (RNA–ATAC)
+
+```bash
+# 1. Install dependencies (CUDA 12.1 PyTorch; see docs/installation.md for CPU/macOS)
+git clone https://github.com/yangongjiyu805-arch/anchorpt-multiomics.git
+cd anchorpt-multiomics
+PYTORCH_INDEX_URL=https://download.pytorch.org/whl/cu121 python -m pip install -r requirements.txt
+
+# 2. Point to your Matrix Market assay directories and matching GTF annotation
+export RNA_DIR=/absolute/path/to/rna
+export ATAC_DIR=/absolute/path/to/atac
+export GTF_FILE=/absolute/path/to/annotation.gtf
+
+# 3. Preprocess, train two-stage AnchorPT (100 / 80 epochs), and evaluate
+bash experiment/rna_atac/preprocess.sh
+bash experiment/rna_atac/train.sh
+bash experiment/rna_atac/evaluate.sh
+```
+
+Outputs are written to `results/rna-atac/` (`result.h5ad`, `params.json`, `metrics.tsv`). See the [RNA–ATAC quickstart](docs/quickstart.md), [installation notes](docs/installation.md), and [configuration guide](docs/configuration.md) for AnnData inputs, RNA–protein, and three-modality runs.
 
 ## What a run produces
 
@@ -80,6 +99,7 @@ anchorpt-multiomics/
 │   ├── rna_atac/                   # Configuration, preprocessing, training, evaluation
 │   └── figures/                    # figure1.pdf through figure6.pdf
 ├── docs/                           # Installation, tutorials, and experiment protocol
+│   ├── assets/                     # README framework figure
 │   ├── installation.md
 │   ├── quickstart.md
 │   ├── preprocessing.md
